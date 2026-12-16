@@ -14,18 +14,21 @@ public abstract class JoueurAvecGrille extends Joueur{
 	
 	// Methodes
 	public int defendre(Coordonnee c) {
+		int res = 0;
 		// retourne 1 si touche 
 		if (this.grille.estTouche(c))
-			return super.TOUCHE;
+			res = super.TOUCHE;
 		// retourne 2 si coule
 		if (this.grille.estCoule(c))
-			return super.COULE;
+			res = super.COULE;
 		// retourne 3 si a l'eau 
 		if (this.grille.estALEau(c))
-			return super.A_L_EAU;
+			res = super.A_L_EAU;
 		// retourne 4 si gameover
 		if (this.grille.perdu())
-			return super.GAMEOVER;
+			res = super.GAMEOVER;
+		
+		return res;
 	}
 
 }
