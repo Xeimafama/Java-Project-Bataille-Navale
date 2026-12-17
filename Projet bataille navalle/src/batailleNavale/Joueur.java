@@ -28,8 +28,19 @@ public abstract class Joueur {
 	public String getNom() {
 		return nom;
 	}
+	
+	// Nouvelle méthode
+	public Joueur getAdversaire() {
+		return adversaire;
+	}
+	
+	
 	public void jouerAvec(Joueur j) {
-		// est-ce que c'est tout + quelle vérification
+		if (this == j)
+			throw new IllegalArgumentException("vous devez entrer deux joueurs différents");
+		if (j.tailleGrille != tailleGrille)
+			throw new IllegalArgumentException("les deux joueurs doivent avoir la même taile de grille");
+		
 		this.adversaire = j;
 		j.adversaire = this;
 		deroulementJeu(this, j);

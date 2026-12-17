@@ -45,6 +45,10 @@ public class GrilleGraphique extends JPanel implements ActionListener {
 	 * @param taille
 	 *            la taille de la grille
 	 */
+	public GrilleGraphique() {
+		this(10);
+	};
+	
 	public GrilleGraphique(int taille) {
 		try {
 			// Certains LookAndFeels ne colorient pas les boutons.

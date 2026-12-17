@@ -15,7 +15,7 @@ public class GrilleNavale {
 	
 	// Constructeur
 	
-	// Constructeur grille vide
+	//Constructeur grille vide
 	public GrilleNavale(int taille, int nbNavires) {
 		this.taille = taille;
 		this.navires = new Navire[nbNavires];
@@ -87,6 +87,24 @@ public class GrilleNavale {
 		return this.taille;
 	}
 	
+	public int[] getTaillesNavires() {
+
+	    int[] taillesNavires = new int[nbNavires];
+
+	    for (int i = 0; i < nbNavires; i++) {
+
+	        Coordonnee debut = navires[i].getDebut();
+	        Coordonnee fin = navires[i].getFin();
+
+	        int differenceLigne = Math.abs(fin.getLigne() - debut.getLigne());
+	        int differenceColonne = Math.abs(fin.getColonne() - debut.getColonne());
+
+	        taillesNavires[i] = differenceLigne + differenceColonne + 1;
+	    }
+
+	    return taillesNavires;
+	}
+
 	public boolean ajouteNavire(Navire n) {
 		if (!(estDansGrille(n.getDebut()) && estDansGrille(n.getFin()))) {
 			return false;

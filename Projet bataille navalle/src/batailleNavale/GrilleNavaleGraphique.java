@@ -10,13 +10,19 @@ public class GrilleNavaleGraphique extends GrilleNavale {
 	public GrilleNavaleGraphique(int taille) {
 		// TODO vérifier nombre navires
 		super(taille, (taille/2 + 1)*(taille/2 + 1 ));
+		//TODO this.grille
+		this.grille = new GrilleGraphique(); 
 	}
 	
 	// Methodes
 	public GrilleGraphique getGrilleGraphique() {
 		return this.grille;
 	}
+	
 	public boolean ajouteNavire(Navire n) {
+		/* Spécialisation de la méthode héritée :
+		  Les cases correspondant au navire ajouté doivent être coloriées
+		 */
 		if (super.ajouteNavire(n)) {
 			int cColDeb = n.getDebut().getColonne();
 			int cLigDeb = n.getDebut().getLigne();
@@ -36,10 +42,16 @@ public class GrilleNavaleGraphique extends GrilleNavale {
 					grille.colorie(green, Color.GREEN); 
 				}
 			}
+			return true;
 		}
-		return super.ajouteNavire(n);
+		return false;
 	}
 	public boolean recoitTir(Coordonnee c) {
+		/*Spécialisation de la méthode héritée :
+		 La case correspondant au tir doit
+		être coloriée en Color.RED si le tir a touché un navire 
+		ou en Color.BLUE s'il est à l'eau. */
+		
 		if(super.recoitTir(c)) {
 			grille.colorie(c , Color.RED); 
 		}

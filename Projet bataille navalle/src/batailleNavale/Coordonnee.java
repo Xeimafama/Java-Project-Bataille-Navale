@@ -30,7 +30,7 @@ public class Coordonnee implements Comparable<Coordonnee> {
 		int j = colLettre - 'A';  
 		// Exception premier caractére n'est pas une lettre majuscule
 		if (j > 25 || j < 0 ) {
-			throw new IllegalArgumentException("Le premier caractère doit être une lettre en majiscule");
+			throw new IllegalArgumentException("Le premier caractère doit être une lettre en majuscule");
 		}
 		
 		// On récupère la valeur numérique de la ligne
