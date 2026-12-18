@@ -8,9 +8,12 @@ public class GrilleNavaleGraphique extends GrilleNavale {
 	
 	// Constructeur
 	public GrilleNavaleGraphique(int taille) {
-		// TODO vérifier nombre navires
 		super(taille, (taille/2 + 1)*(taille/2 + 1 ));
-		//TODO this.grille
+		this.grille = new GrilleGraphique(); 
+	}
+	//New constructeur
+	public GrilleNavaleGraphique(int taille, int[] taillesNavires) {
+		super(taille, taillesNavires);
 		this.grille = new GrilleGraphique(); 
 	}
 	
@@ -54,12 +57,14 @@ public class GrilleNavaleGraphique extends GrilleNavale {
 		
 		if(super.recoitTir(c)) {
 			grille.colorie(c , Color.RED); 
+			return true;
 		}
 		else if(super.estALEau(c)) {
 			grille.colorie(c , Color.BLUE);
+			return true;
 		}
 		
-		return super.recoitTir(c);
+		return false;
 	}
 
 }

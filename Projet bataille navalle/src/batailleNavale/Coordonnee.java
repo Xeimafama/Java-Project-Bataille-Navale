@@ -36,9 +36,9 @@ public class Coordonnee implements Comparable<Coordonnee> {
 		// On récupère la valeur numérique de la ligne
 		int i = Integer.valueOf(s.substring(1)); 
 		// Pas de cordonnées négatives 
-			if (i <= 0) {
+			if (i <= 0 || i > 25) {
 				throw new IllegalArgumentException("les cordonnées ne peuvent "
-						+ "pas avoir des valeurs nulles ou négatives !");
+						+ "pas avoir des valeurs nulles, négatives ou très grandes !");
 			}
 		// Initialisation
 		this.ligne = i - 1;
