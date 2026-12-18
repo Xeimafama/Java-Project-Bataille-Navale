@@ -57,8 +57,6 @@ public abstract class Joueur {
 			defenseur = x;
 		}
 	}
-	
-
 	protected abstract void retourAttaque(Coordonnee c, int etat);
 	protected abstract void retourDefense(Coordonnee c, int etat);
 	public abstract Coordonnee choixAttaque();

@@ -81,6 +81,8 @@ public class JoueurTexte extends JoueurAvecGrille {
 			message = position + " : Touché !";
 			break;
 		case COULE:
+			grilleCashe.setCharAt(indiceChar, 'X');
+			System.out.println(grilleCashe);
 			message = position + " : Coulé !";
 			break;
 		case A_L_EAU:
@@ -89,6 +91,8 @@ public class JoueurTexte extends JoueurAvecGrille {
 			message = position + " : À l'eau !";
 			break;
 		case GAMEOVER:
+			grilleCashe.setCharAt(indiceChar, 'X');
+			System.out.println(grilleCashe);
 			message = position + " : Tu as gagné !";
 			break;
 		default:

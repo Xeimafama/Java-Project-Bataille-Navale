@@ -8,7 +8,7 @@ public class Navire {
 	private int nbTouchees;
 	
 	public Navire(Coordonnee debut, int longueur, boolean estVertical) { //si true le bateau est à la verticale sinon il est à l'horizontale
-		if (longueur<2 || longueur>5) //le navire n'est pas d'une logueur acceptable
+		if (longueur<1 || longueur>10) //le navire n'est pas d'une logueur acceptable
 			throw new IllegalArgumentException();
 		if (debut.getLigne()>25 || debut.getColonne()>25) //le navire est en dehors de la grille
 			throw new IllegalArgumentException();
@@ -87,6 +87,8 @@ public class Navire {
 	}
 	// Retourne true si et seulement si this contient c
 		public boolean recoitTir(Coordonnee c) {
+			
+			if (estTouche(c)) return true;
 			
 			if (this.contient(c)) {
 				partiesTouchees[nbTouchees] = c;

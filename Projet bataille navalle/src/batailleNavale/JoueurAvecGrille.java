@@ -43,5 +43,7 @@ public abstract class JoueurAvecGrille extends Joueur{
 	    
 	    return 0;
 	}
-
+	public GrilleNavale getGrille() {
+	    return grille;
+	}
 }

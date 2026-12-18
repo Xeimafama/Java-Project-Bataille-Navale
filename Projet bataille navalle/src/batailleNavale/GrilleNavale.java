@@ -33,54 +33,53 @@ public class GrilleNavale {
 	// Méthodes
 	
 	public String toString() {
-		
-		//En-tête : A B C avec trois espace avant pour l'alignement
-		StringBuffer grille = new StringBuffer("   ");
-		
-		for (int i = 0; i < taille; i++) {
-			char lettre = (char) ('A'+ i);
-			grille.append(" " + lettre + " ");	
-		}
-		grille.append("\n");
-		
-		//Grille vide : rempli la grille de .
-		for (int j = 0; j < taille; j++) {
-			
-			if (j < 9) grille.append(" " + (1 + j) + " ");
-			else grille.append((1 + j) + " ");
-			
-			for (int i = 0; i < taille; i++) {
-				grille.append(" . ");
-			}
-			grille.append("\n");
-		}
-		
-		//Remplace les points par #, X ou O si nécessaire
-		int indiceChar = 0; // Indice du caractère à modifier
-		int premPoint = 3 * taille + 8; // Premier point (Coordonée A1)
-		// + 8 pour le nb d'espace et le retour à la ligne
-		int separCol = 3; // Décalage entre deux colonnes
-		int separLig = 3 * taille + 4; // Décalage entre deux lignes
-		// + 4 pour le nb d'espace et le retour à la ligne
-		
-		for (int i = 0; i < taille; i++) {
-			for (int j = 0; j < taille; j++) {
-				indiceChar = premPoint + separCol*i + separLig*j;
-				Coordonnee c = new Coordonnee(j, i);
-				
-				for (int k = 0; k < nbNavires; k++) {
-					if (navires[k].contient(c)) grille.setCharAt(indiceChar, '#');
-				}
-				
-				if (estDansTirsRecus(c)) {
-					if (grille.charAt(indiceChar) == '#') grille.setCharAt(indiceChar, 'X');
-					else grille.setCharAt(indiceChar, 'O');
-				}
-			}
-		}	
-		
-		return grille.toString();
-	
+
+	    //En-tête : A B C avec trois espace avant pour l'alignement
+	    StringBuffer grille = new StringBuffer("   ");
+
+	    for (int i = 0; i < taille; i++) {
+	        char lettre = (char) ('A'+ i);
+	        grille.append(" " + lettre + " ");    
+	    }
+	    grille.append("\n");
+
+	    //Grille vide : rempli la grille de .
+	    for (int j = 0; j < taille; j++) {
+
+	        if (j < 9) grille.append(" " + (1 + j) + " ");
+	        else grille.append((1 + j) + " ");
+
+	        for (int i = 0; i < taille; i++) {
+	            grille.append(" . ");
+	        }
+	        grille.append("\n");
+	    }
+
+	    //Remplace les points par #, X ou O si nécessaire
+	    int indiceChar = 0; // Indice du caractère à modifier
+	    int premPoint = 3 * taille + 8; // Premier point (Coordonée A1)
+	    // + 8 pour le nb d'espace et le retour à la ligne
+	    int separCol = 3; // Décalage entre deux colonnes
+	    int separLig = 3 * taille + 4; // Décalage entre deux lignes
+	    // + 4 pour le nb d'espace et le retour à la ligne
+
+	    for (int i = 0; i < taille; i++) {
+	        for (int j = 0; j < taille; j++) {
+	            indiceChar = premPoint + separCol*i + separLig*j;
+	            Coordonnee c = new Coordonnee(j, i);
+
+	            for (int k = 0; k < nbNavires; k++) {
+	                if (navires[k].contient(c)) grille.setCharAt(indiceChar, '#');
+	            }
+
+	            if (estDansTirsRecus(c)) {
+	                if (grille.charAt(indiceChar) == '#') grille.setCharAt(indiceChar, 'X');
+	                else grille.setCharAt(indiceChar, 'O');
+	            }
+	        }
+	    }    
+
+	    return grille.toString();
 	}
 		
 	public int getTaille() {
@@ -130,16 +129,17 @@ public class GrilleNavale {
 			int longueur = taillesNavires[i];
 			int tentative = 0;
 			
-			while (estPlace == false && tentative < 51) {
+			while (estPlace == false && tentative < 1001) {
 			
 				tentative += 1;
-				int ligne = (int)((Math.random()*(taille-taillesNavires[i])));
-				int colonne = (int)((Math.random()*(taille-taillesNavires[i])));
-				boolean estVertical = (Math.random() > 0.5);
+				boolean estVertical =  (Math.random() > 0.5);
+				int ligne = (int)(Math.random()*(estVertical ? taille-longueur+1 : taille));
+				int colonne = (int)(Math.random()*(estVertical ? taille : taille-longueur+1));
 			
 				Coordonnee debut = new Coordonnee(ligne, colonne);
 				Navire n = new Navire(debut, longueur, estVertical);
 			
+				
 				estPlace = ajouteNavire(n);
 			}
 			
@@ -236,4 +236,18 @@ public class GrilleNavale {
 		return true;	
 
 	}
+	
+
+
+	//Nouvelle méthode
+
+	public boolean contientNavire(Coordonnee c) {
+		for (int i = 0; i < nbNavires; i++){
+			if (navires[i].contient(c)){
+				return true;
+			}
+		}
+		return false;
 	}
+	
+}

@@ -61,7 +61,7 @@ public class GrilleGraphique extends JPanel implements ActionListener {
 		}
 
 		this.setLayout(new GridLayout(taille + 1, taille + 1));
-
+		
 		this.add(new JLabel());
 		for (int i = 0; i < taille; i++) {
 			JLabel lbl = new JLabel(String.valueOf((char) ('A' + i)));
@@ -75,6 +75,7 @@ public class GrilleGraphique extends JPanel implements ActionListener {
 			this.add(lbl);
 			for (int j = 0; j < taille; j++) {
 				cases[i][j] = new JButtonCoordonnee(new Coordonnee(i,j));
+				cases[i][j].setBackground(creme);
 				this.add(cases[i][j]);
 				cases[i][j].addActionListener(this);
 			}
@@ -162,4 +163,10 @@ public class GrilleGraphique extends JPanel implements ActionListener {
         return coordonneeSelectionnee;
     }
 
+	// Variables Couleurs
+	Color violet = new Color(110, 2, 111);
+	Color bleu = new Color(171, 218, 220);
+	Color creme = new Color(241, 230, 201);
+	Color orange = new Color(250, 137, 26);
+    
 }

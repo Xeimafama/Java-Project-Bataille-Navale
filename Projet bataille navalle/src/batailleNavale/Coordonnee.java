@@ -23,7 +23,8 @@ public class Coordonnee implements Comparable<Coordonnee> {
 	}
 	
 	public Coordonnee(String s) {
-		
+		if (s == null || s.length() < 2)
+		    throw new IllegalArgumentException("Coordonnée incomplète");
 		// On récupére la lettre qui représente les colonnes
 		char colLettre = s.charAt(0);
 		// On convertie la lettre en indice Java (pas besoin de -1)
@@ -36,7 +37,7 @@ public class Coordonnee implements Comparable<Coordonnee> {
 		// On récupère la valeur numérique de la ligne
 		int i = Integer.valueOf(s.substring(1)); 
 		// Pas de cordonnées négatives 
-			if (i <= 0 || i > 25) {
+			if (i <= 0 || i > 26) {
 				throw new IllegalArgumentException("les cordonnées ne peuvent "
 						+ "pas avoir des valeurs nulles, négatives ou très grandes !");
 			}

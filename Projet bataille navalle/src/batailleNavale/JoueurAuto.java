@@ -38,8 +38,8 @@ public class JoueurAuto extends JoueurAvecGrille {
 	}
 	public JoueurAuto(GrilleNavale g, String nom, int difficulte) {
 		this(g, nom);
-		if (difficulte < 1 || difficulte > 8) {
-			throw new IllegalArgumentException("Ce niveau n'existe pas, choisir une difficulte entre 1 et 8");	
+		if (difficulte < 1 || difficulte > 9) {
+			throw new IllegalArgumentException("Ce niveau n'existe pas, choisir une difficulte entre 1 et 9");	
 			}
 		this.difficulte = difficulte;
 	}
@@ -176,6 +176,72 @@ public class JoueurAuto extends JoueurAvecGrille {
 		    }
 
 		    return new Coordonnee(ligne, colonne);
+	}
+	private Coordonnee attaqueStrategique() {
+		double[][] proba = new double[taille][taille];
+		Coordonnee meilleureAttaque = null;
+		
+		for (int i = 0; i < taillesNaviresRestants.length ; i++) {
+			if (taillesNaviresRestants[i]==0) continue;
+			
+			int[][] score = new int[taille][taille];
+			int nbPlacementsPossibles = 0;
+			
+			for (int j = 0; j < taille; j++) {
+				for (int k = 0; k < taille; k++) {
+					Coordonnee debut = new Coordonnee(j, k);
+					if (estPlacementPossible(debut, taillesNaviresRestants[i], true)) {
+						ajouteScorePlacement(score, debut, taillesNaviresRestants[i], true);
+						nbPlacementsPossibles +=1;
+					}
+					
+					if (estPlacementPossible(debut, taillesNaviresRestants[i], false)) {
+						ajouteScorePlacement(score, debut, taillesNaviresRestants[i], false);
+						nbPlacementsPossibles +=1;
+					}
+					
+				}
+			}
+			
+			if (nbPlacementsPossibles == 0) {
+			    throw new IllegalStateException("Aucun placement possible trouvé");
+			}
+
+			for (int j = 0; j < taille; j++) {
+			    for (int k = 0; k < taille; k++) {
+
+			        double probaNavire = (double) score[j][k] / nbPlacementsPossibles;
+
+			        proba[j][k] = 1 - (1 - proba[j][k]) * (1 - probaNavire);
+
+			    }
+			}
+		}
+		
+		double ecartMin = Double.MAX_VALUE;
+		double meilleureProba = 0;
+
+		for (int j = 0; j < taille; j++) {
+		    for (int k = 0; k < taille; k++) {
+
+		        Coordonnee c = new Coordonnee(j, k);
+
+		        if (!estAttaquePossible(c)) continue;
+		        if (proba[j][k] == 0) continue;
+
+		        double ecart = Math.abs(proba[j][k] - 0.5);
+
+		        if (ecart < ecartMin || (ecart == ecartMin && proba[j][k] > meilleureProba)) {
+		            ecartMin = ecart;
+		            meilleureProba = proba[j][k];
+		            meilleureAttaque = c;
+		        }
+		    }
+		}
+
+		if (meilleureAttaque != null) return meilleureAttaque;
+
+		throw new IllegalStateException("Aucune attaque possible trouvée");
 	}
 	
 	// Différentes Stratégies
@@ -341,11 +407,14 @@ public class JoueurAuto extends JoueurAvecGrille {
 		
 		}
 		
-		// Niveau 7 : Probabilité de placements
-		private Coordonnee attaqueNiv7() {
-		
+		// Niveau 8 : Probabilité de placements
+		private Coordonnee attaqueNiv8() {
+			
+			System.out.println("Taille grille : " + taille);
+			System.out.println("Navires restants : " + java.util.Arrays.toString(taillesNaviresRestants));
+			
 			int[][] score = new int[taille][taille];
-			Coordonnee attaqueNiv7 = null;
+			Coordonnee attaqueNiv8 = null;
 			
 			for (int n = 0; n < taillesNaviresRestants.length; n++) {
 				if (taillesNaviresRestants[n]==0) continue;
@@ -360,7 +429,7 @@ public class JoueurAuto extends JoueurAvecGrille {
 			}
 			
 			if (nbAttaquesReussies ==1) {
-				return attaqueCibleNiv7(score);
+				return attaqueCibleNiv8(score);
 			}
 			
 			int scoreMax = 0;
@@ -369,19 +438,19 @@ public class JoueurAuto extends JoueurAvecGrille {
 				for (int j = 0; j < taille; j++) {
 					if (score[i][j]>scoreMax) {
 						scoreMax = score[i][j];
-						attaqueNiv7 = new Coordonnee(i, j);
+						attaqueNiv8 = new Coordonnee(i, j);
 					}
 				}
 			}
 			
-			if (attaqueNiv7 != null) return attaqueNiv7;
+			if (attaqueNiv8!= null) return attaqueNiv8;
 			else throw new IllegalStateException("Aucune attaque possible trouvée");
 		
 		}
 		
-		private Coordonnee attaqueCibleNiv7(int[][] score) {
+		private Coordonnee attaqueCibleNiv8(int[][] score) {
 			
-			Coordonnee attaqueCibleNiv7 = null;
+			Coordonnee attaqueCibleNiv8 = null;
 			Coordonnee attaquePrec = attaquesReussies[nbAttaquesReussies-1];
 			
 			int colonne = attaquePrec.getColonne();
@@ -396,30 +465,33 @@ public class JoueurAuto extends JoueurAvecGrille {
 				
 			 if (estAttaquePossible(dessus) && score[ligne-1][colonne] > scoreMax) {
 			        scoreMax = score[ligne-1][colonne];
-			        attaqueCibleNiv7 = dessus;
+			        attaqueCibleNiv8 = dessus;
 			    }
 
 			    if (estAttaquePossible(droite) && score[ligne][colonne+1] > scoreMax) {
 			        scoreMax = score[ligne][colonne+1];
-			        attaqueCibleNiv7 = droite;
+			        attaqueCibleNiv8 = droite;
 			    }
 
 			    if (estAttaquePossible(dessous) && score[ligne+1][colonne] > scoreMax) {
 			        scoreMax = score[ligne+1][colonne];
-			        attaqueCibleNiv7 = dessous;
+			        attaqueCibleNiv8 = dessous;
 			    }
 
 			    if (estAttaquePossible(gauche) && score[ligne][colonne-1] > scoreMax) {
 			        scoreMax = score[ligne][colonne-1];
-			        attaqueCibleNiv7 = gauche;
+			        attaqueCibleNiv8 = gauche;
 			    }
 
-			    return attaqueCibleNiv7;
+			    if (attaqueCibleNiv8 != null) return attaqueCibleNiv8;
+			    return attaqueNiv2();
 			}
 
-	
-		// Niveau 8 : Niveau Triche
-		private Coordonnee attaqueNiv8() {
+		// Niveau 7 : Attaque stratégie réduisant le plus de possiblité
+			// Pas besoin de méthode
+		
+		// Niveau 9 : Niveau Triche
+		private Coordonnee attaqueNiv9() {
 			
 			Joueur adversaire = getAdversaire();
 			if (!(adversaire instanceof JoueurAvecGrille)) {
@@ -444,16 +516,16 @@ public class JoueurAuto extends JoueurAvecGrille {
 		    		}
 		    	}
 		    }
-		    Coordonnee attaqueNiv8 = null;
+		    Coordonnee attaqueNiv9 = null;
 		    
 		    if (nbCaseNavAdv == 0) {
 		        throw new IllegalStateException("Aucune attaque possible trouvée");
 		    }
 		    
 		    int indice = (int) (Math.random()*nbCaseNavAdv);
-		    attaqueNiv8 = navAdv[indice];
+		    attaqueNiv9 = navAdv[indice];
 		
-		    return attaqueNiv8;
+		    return attaqueNiv9;
 		}
 		
 	// Choix de la stratégie :
@@ -488,13 +560,18 @@ public class JoueurAuto extends JoueurAvecGrille {
 			else attaque = attaqueNiv6();
 		}
 		
-		else if (difficulte == 7) {
+		else if (difficulte == 8) {
 			if (nbAttaquesReussies > 1) attaque = attaqueNiv3();
-			else attaque = attaqueNiv7();
+			else attaque = attaqueNiv8();
 		}
 		
-		else if (difficulte == 8) {
-			attaque = attaqueNiv8();
+		else if (difficulte == 7) {
+			if (nbAttaquesReussies > 1) attaque = attaqueNiv3();
+			else if (nbAttaquesReussies == 1) attaque = attaqueNiv2();
+			else attaque = attaqueStrategique();
+		}
+		else if (difficulte == 9) {
+			attaque = attaqueNiv9();
 		}
 		
 		else {
@@ -509,7 +586,7 @@ public class JoueurAuto extends JoueurAvecGrille {
 	}
 	
 	protected void retourAttaque(Coordonnee c, int etat) {
-		if (difficulte == 8) return;
+		if (difficulte == 9) return;
 		
 		if (etat == TOUCHE) {
 			attaquesReussies[nbAttaquesReussies] = c;
